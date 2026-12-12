@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the research note and its accompanying Lean proofs."
+title: "Sharp thresholds for rank reversals in empirical pass@k"
+authors:
+  - family-names: "TANG"
+    given-names: "Ziren"
+  - name: "OpenAI Codex"
+date-released: 2026-12-12
+repository-code: "https://github.com/TanSYr/pass-inversion"
+version: "1.0.0"

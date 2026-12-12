@@ -1,0 +1,24 @@
+name: Verify pass@k bounds
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          build: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Retrieve the pinned mathlib dependencies
+        run: lake exe cache get $(awk '/^import Mathlib[.]/{print $2}' Pass/*.lean | sort -u)
+      - name: Build all theorems and audit axioms
+        run: lake build
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 check.py
